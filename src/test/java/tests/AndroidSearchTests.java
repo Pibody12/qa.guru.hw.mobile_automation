@@ -1,6 +1,6 @@
 package tests;
 
-import base.TestBase;
+import base.TestBaseLocal;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +10,7 @@ import static com.codeborne.selenide.Selenide.*;
 import static io.appium.java_client.AppiumBy.id;
 import static io.qameta.allure.Allure.step;
 
-public class AndroidSearchTests extends TestBase {
+public class AndroidSearchTests extends TestBaseLocal {
 
     @Test
     @DisplayName ("Проверка поиска")
