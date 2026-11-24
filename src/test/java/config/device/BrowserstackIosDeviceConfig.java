@@ -1,4 +1,4 @@
-package config;
+package config.device;
 
 import org.aeonbits.owner.Config;
 
@@ -6,7 +6,7 @@ import org.aeonbits.owner.Config;
         "classpath:{device_iphone}.properties"
 })
 
-public interface IosDeviceConfig extends Config {
+public interface BrowserstackIosDeviceConfig extends Config {
 
     @Key("platform.name")
     @DefaultValue("ios")

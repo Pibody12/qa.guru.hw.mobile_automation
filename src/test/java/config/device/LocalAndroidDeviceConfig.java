@@ -1,4 +1,4 @@
-package config;
+package config.device;
 
 import org.aeonbits.owner.Config;
 @Config.Sources({
@@ -18,12 +18,4 @@ public interface LocalAndroidDeviceConfig  extends Config{
     @Key("platform.version")
     @DefaultValue("13.0")
     String getPlatformVersion();
-
-    @Key("app.package")
-    @DefaultValue("org.wikipedia.alpha")
-    String getAppPackage();
-
-    @Key("app.activity")
-    @DefaultValue("org.wikipedia.main.MainActivity")
-    String getAppActivity();
 }

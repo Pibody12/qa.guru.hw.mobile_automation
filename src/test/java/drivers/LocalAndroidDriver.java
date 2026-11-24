@@ -1,8 +1,8 @@
 package drivers;
 
 import com.codeborne.selenide.WebDriverProvider;
-import config.AuthConfig;
-import config.LocalAndroidDeviceConfig;
+import config.AndroidApplicationConfig;
+import config.device.LocalAndroidDeviceConfig;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.options.UiAutomator2Options;
@@ -22,6 +22,7 @@ import static org.apache.commons.io.FileUtils.copyInputStreamToFile;
 public class LocalAndroidDriver implements WebDriverProvider {
 
     LocalAndroidDeviceConfig localConfig = ConfigFactory.create(LocalAndroidDeviceConfig.class, System.getProperties());
+    AndroidApplicationConfig appConfig = ConfigFactory.create(AndroidApplicationConfig.class, System.getProperties());
 
     @Nonnull
     @Override
@@ -33,8 +34,8 @@ public class LocalAndroidDriver implements WebDriverProvider {
                 .setPlatformVersion(localConfig.getPlatformVersion())
                 .setDeviceName(localConfig.getDeviceName())
                 .setApp(getAppPath())
-                .setAppPackage(localConfig.getAppPackage())
-                .setAppActivity(localConfig.getAppActivity())
+                .setAppPackage(appConfig.getAppPackage())
+                .setAppActivity(appConfig.getAppActivity())
                 .setNoReset(false);
 
         return new AndroidDriver(getAppiumServerUrl(), options);

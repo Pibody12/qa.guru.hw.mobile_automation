@@ -1,8 +1,10 @@
-package tests;
+package tests.browserstack;
 
-import base.TestBaseLocal;
+import base.TestBase;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.*;
@@ -10,10 +12,12 @@ import static com.codeborne.selenide.Selenide.*;
 import static io.appium.java_client.AppiumBy.id;
 import static io.qameta.allure.Allure.step;
 
-public class AndroidSearchTests extends TestBaseLocal {
+public class AndroidSearchTestsOLD extends TestBase {
 
+    @Disabled
     @Test
     @DisplayName ("Проверка поиска")
+    @EnabledIfSystemProperty(named = "deviceHost", matches = "browserstack")
     void successfulSearchTest() {
 
         step("Ввод поискового запроса", () -> {
@@ -27,6 +31,7 @@ public class AndroidSearchTests extends TestBaseLocal {
         });
     }
 
+    @Disabled
     @Test
     @DisplayName ("Проверка открытия статьи")
     void successfulSecondSearchTest() {

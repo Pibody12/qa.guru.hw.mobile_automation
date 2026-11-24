@@ -1,9 +1,12 @@
 package drivers;
 
 import com.codeborne.selenide.WebDriverProvider;
+import config.AndroidApplicationConfig;
+import config.device.EmulatorAndroidDeviceConfig;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.options.UiAutomator2Options;
+import org.aeonbits.owner.ConfigFactory;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
 
@@ -18,18 +21,21 @@ import static org.apache.commons.io.FileUtils.copyInputStreamToFile;
 
 public class EmulatorAndroidDriver implements WebDriverProvider {
 
+    EmulatorAndroidDeviceConfig emulatorConfig = ConfigFactory.create(EmulatorAndroidDeviceConfig.class, System.getProperties());
+    AndroidApplicationConfig appConfig = ConfigFactory.create(AndroidApplicationConfig.class, System.getProperties());
+
     @Nonnull
     @Override
     public WebDriver createDriver(@Nonnull Capabilities capabilities) {
         UiAutomator2Options options = new UiAutomator2Options();
 
         options.setAutomationName("UiAutomator2")
-                .setPlatformName("Android")
-                .setPlatformVersion("12.0")
-                .setDeviceName("emulator-5554")
+                .setPlatformName(emulatorConfig.getPlatformName())
+                .setPlatformVersion(emulatorConfig.getPlatformVersion())
+                .setDeviceName(emulatorConfig.getDeviceName())
                 .setApp(getAppPath())
-                .setAppPackage("org.wikipedia.alpha")
-                .setAppActivity("org.wikipedia.main.MainActivity");
+                .setAppPackage(appConfig.getAppPackage())
+                .setAppActivity(appConfig.getAppActivity());
 
         return new AndroidDriver(getAppiumServerUrl(), options);
     }
@@ -57,8 +63,5 @@ public class EmulatorAndroidDriver implements WebDriverProvider {
             }
         }
         return app.getAbsolutePath();
-    }
-
-    public void pressKey(KeyEvent keyEvent) {
     }
 }

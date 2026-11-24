@@ -4,6 +4,8 @@ import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import drivers.BrowserstackAndroidDriver;
+import drivers.EmulatorAndroidDriver;
+import drivers.LocalAndroidDriver;
 import helpers.Attach;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
@@ -15,9 +17,12 @@ import static com.codeborne.selenide.Selenide.open;
 
 public class TestBase {
 
+    private static String deviceHost;
+
     @BeforeAll
     static void configuration() {
-        Configuration.browser = BrowserstackAndroidDriver.class.getName();
+        deviceHost = System.getProperty("deviceHost", "browserstack");
+        Configuration.browser = getDriverName(deviceHost);
         Configuration.browserSize = null;
         Configuration.timeout = 30000;
     }
@@ -30,13 +35,23 @@ public class TestBase {
 
     @AfterEach
     void addAttachments() {
-        String sessionId = Selenide.sessionId().toString();
-        System.out.println("Session Id: " + sessionId);
+        boolean env = "browserstack".equalsIgnoreCase(deviceHost);
 
+        String sessionId = env ? Selenide.sessionId().toString() : null;
+        System.out.println("Session Id: " + sessionId);
         Attach.screenshotAs("Last screenshot");
         Attach.pageSource();
         closeWebDriver();
 
-        Attach.addVideo(sessionId);
+        if (env) Attach.addVideo(sessionId);
+    }
+
+    private static String getDriverName(String deviceHost) {
+        return switch (deviceHost.toLowerCase()) {
+            case "browserstack" -> BrowserstackAndroidDriver.class.getName();
+            case "local" -> LocalAndroidDriver.class.getName();
+            case "emulator" -> EmulatorAndroidDriver.class.getName();
+            default -> throw new IllegalArgumentException("Unknown device host: " + deviceHost);
+        };
     }
 }

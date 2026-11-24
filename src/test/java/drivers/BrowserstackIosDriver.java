@@ -2,9 +2,8 @@ package drivers;
 
 import com.codeborne.selenide.WebDriverProvider;
 import config.AuthConfig;
-import config.BrowserstackIosDriverConfig;
-import config.IosDeviceConfig;
-import io.appium.java_client.android.AndroidDriver;
+import config.driver.BrowserstackIosDriverConfig;
+import config.device.BrowserstackIosDeviceConfig;
 import io.appium.java_client.ios.IOSDriver;
 import org.aeonbits.owner.ConfigFactory;
 import org.openqa.selenium.Capabilities;
@@ -20,7 +19,7 @@ public class BrowserstackIosDriver implements WebDriverProvider {
 
     AuthConfig authConfig = ConfigFactory.create(AuthConfig.class, System.getProperties());
     BrowserstackIosDriverConfig browserstackConfig = ConfigFactory.create(BrowserstackIosDriverConfig.class, System.getProperties());
-    IosDeviceConfig deviceConfig = ConfigFactory.create(IosDeviceConfig.class, System.getProperties());
+    BrowserstackIosDeviceConfig deviceConfig = ConfigFactory.create(BrowserstackIosDeviceConfig.class, System.getProperties());
 
     @Nonnull
     @Override

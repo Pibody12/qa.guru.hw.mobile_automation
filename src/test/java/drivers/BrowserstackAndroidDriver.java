@@ -1,9 +1,9 @@
 package drivers;
 
 import com.codeborne.selenide.WebDriverProvider;
-import config.AndroidDeviceConfig;
+import config.device.BrowserstackAndroidDeviceConfig;
 import config.AuthConfig;
-import config.BrowserstackAndroidDriverConfig;
+import config.driver.BrowserstackAndroidDriverConfig;
 import org.aeonbits.owner.ConfigFactory;
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.MutableCapabilities;
@@ -19,7 +19,7 @@ public class BrowserstackAndroidDriver implements WebDriverProvider {
 
     AuthConfig authConfig = ConfigFactory.create(AuthConfig.class, System.getProperties());
     BrowserstackAndroidDriverConfig browserstackConfig = ConfigFactory.create(BrowserstackAndroidDriverConfig.class, System.getProperties());
-    AndroidDeviceConfig androidConfig = ConfigFactory.create(AndroidDeviceConfig.class, System.getProperties());
+    BrowserstackAndroidDeviceConfig androidConfig = ConfigFactory.create(BrowserstackAndroidDeviceConfig.class, System.getProperties());
 
     @Nonnull
     @Override

@@ -1,4 +1,4 @@
-package config;
+package config.device;
 
 import org.aeonbits.owner.Config;
 
@@ -6,7 +6,7 @@ import org.aeonbits.owner.Config;
         "classpath:${device}.properties"
 })
 
-public interface AndroidDeviceConfig extends Config{
+public interface BrowserstackAndroidDeviceConfig extends Config{
 
     @Key("platform.name")
     @DefaultValue("android")
