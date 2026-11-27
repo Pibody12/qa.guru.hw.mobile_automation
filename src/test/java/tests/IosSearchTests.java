@@ -1,18 +1,16 @@
-package tests.browserstack;
+package tests;
 
 import base.TestBaseIos;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 
 import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.*;
-import static io.appium.java_client.AppiumBy.*;
+import static com.codeborne.selenide.Selenide.$;
+import static io.appium.java_client.AppiumBy.accessibilityId;
 import static io.qameta.allure.Allure.step;
 
 public class IosSearchTests extends TestBaseIos {
-
 
     @Test
     @DisplayName("Проверка перехода по кнопке Text")
