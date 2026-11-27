@@ -2,7 +2,7 @@ HELP.md
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
-!**/src/test/resources/apps/
+src/test/resources/apps/app-alpha-universal-release.apk
 
 ### IntelliJ IDEA ###
 *.iws
