@@ -4,26 +4,40 @@ import base.TestBaseIos;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
-
-import static com.codeborne.selenide.Condition.*;
-import static com.codeborne.selenide.Selenide.$;
-import static io.appium.java_client.AppiumBy.accessibilityId;
-import static io.qameta.allure.Allure.step;
+import screens.ios.IosMainScreen;
+import screens.ios.IosTextScreen;
 
 public class IosSearchTests extends TestBaseIos {
+
+    IosMainScreen mainScreen = new IosMainScreen();
+    IosTextScreen textScreen = new IosTextScreen();
 
     @Test
     @DisplayName("Проверка перехода по кнопке Text")
     @EnabledIfSystemProperty(named = "deviceHost", matches = "browserstack")
-    void successfulSearchIosTest() {
+    void successButtonTextTest() {
 
-        step("Нажать кнопку Text", () -> {
-            $(accessibilityId("Text")).click();
-        });
+        mainScreen.clickButtonText();
+        textScreen.checkText("Waiting for text input.");
 
-        step("Проверка кнопку текста на экране", () -> {
-            $(accessibilityId("Text Output")).shouldBe(visible)
-                    .shouldHave(text("Waiting for text input."));
-        });
+    }
+
+    @Test
+    @DisplayName("Проверка перехода по кнопке Alert")
+    @EnabledIfSystemProperty(named = "deviceHost", matches = "browserstack")
+    void successButtonAlertTest() {
+
+        mainScreen.clickButtonAlert();
+        mainScreen.checkAlertText("This is a native alert.");
+
+    }
+
+    @Test
+    @DisplayName("Проверка закрытия Alert")
+    @EnabledIfSystemProperty(named = "deviceHost", matches = "browserstack")
+    void successButtonAlertTest2() {
+
+        mainScreen.clickButtonAlert();
+        mainScreen.closeAlert();
     }
 }

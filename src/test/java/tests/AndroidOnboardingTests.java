@@ -14,33 +14,12 @@ public class AndroidOnboardingTests extends TestBase {
     @Test
     @DisplayName("Проверка экранов онбординга")
     void  onboardingTest() {
-
-        step("Проверяем первый экран онбординга", () -> {
-            screens.checkScreen(screens.titleFirstScreen);
-        });
-
-        step("Переходим на следующий экран онбординка", () -> {
-            screens.nextScreen();
-        });
-
-        step("Проверяем второй экран онбординга", () -> {
-            screens.checkScreen(screens.titleSecondScreen);
-        });
-
-        step("Переходим на следующий экран онбординка", () -> {
-            screens.nextScreen();
-        });
-
-        step("Проверяем первый экран онбординга", () -> {
-            screens.checkScreen(screens.titleThirdScreen);
-        });
-
-        step("Переходим на следующий экран онбординка", () -> {
-            screens.nextScreen();
-        });
-
-        step("Проверяем первый экран онбординга", () -> {
-            screens.checkScreen(screens.titleFourthScreen);
-        });
+        screens.checkScreen(screens.titleFirstScreen);
+        screens.nextScreen();
+        screens.checkScreen(screens.titleSecondScreen);
+        screens.nextScreen();
+        screens.checkScreen(screens.titleThirdScreen);
+        screens.nextScreen();
+        screens.checkScreen(screens.titleFourthScreen);
     }
 }
