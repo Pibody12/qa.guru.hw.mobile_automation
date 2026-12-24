@@ -23,7 +23,7 @@ public class IosSearchTests extends TestBaseIos {
     }
 
     @Test
-    @DisplayName("Проверка перехода по кнопке Alert")
+    @DisplayName("Проверка появления Alert")
     @EnabledIfSystemProperty(named = "deviceHost", matches = "browserstack")
     void successButtonAlertTest() {
 
